@@ -1,8 +1,4 @@
-# FastTrack PRO - Sistema Logístico
 
-## Producción URL: [https://fasttrack-pro.onrender.com](https://fasttrack-pro.onrender.com)
-
-## Despliegue Rápido
 
 ### Render.com
 1. Conectar repositorio GitHub
@@ -17,7 +13,4 @@
 - `PORT` - 10000
 - `NODE_ENV` - production
 
-## Estructura
-- Frontend: HTML/CSS/JS + Leaflet Maps
-- Backend: Node.js + Express + MySQL
 - Características: Geolocalización, Roles, Paneles
