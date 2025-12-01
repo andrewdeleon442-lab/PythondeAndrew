@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="denominacionesycantidades"/>
+        <attribute name="authors" value="usuario"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-24 07:40:42 a. m."/>
+        <attribute name="created" value="dXN1YXJpbztERVNLVE9QLUxINU4zSzY7MjAyNS0wOS0yNDsxMjozMToxOSBhLiBtLjszMjc2"/>
+        <attribute name="edited" value="dXN1YXJpbztERVNLVE9QLUxINU4zSzY7MjAyNS0wOS0yNDswNzo0MDo0MiBhLiBtLjsyOzMzODU="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="monto, cantidad" type="Real" array="False" size=""/>
+            <declare name="denominacion" type="Real" array="False" size=""/>
+            <output expression="&quot;Ingrese el monto en Quetzales: Q.&quot;" newline="True"/>
+            <input variable="monto"/>
+            <for variable="denominacion" start="200" end="0.01" direction="dec" step="1">
+                <if expression="denominacion = 200 or denominacion = 100 or denominacion = 50 or denominacion = 20 or denominacion = 10 or denominacion = 5 or denominacion = 1 or denominacion = 0.5 or denominacion = 0.25 or denominacion = 0.1 or denominacion = 0.05 or denominacion = 0.01">
+                    <then>
+                        <if expression="monto &gt;= denominacion">
+                            <then>
+                                <assign variable="cantidad" expression="int(monto / denominacion)"/>
+                                <assign variable="monto" expression="monto % denominacion"/>
+                                <output expression="cantidad" newline="True"/>
+                                <output expression="denominacion" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

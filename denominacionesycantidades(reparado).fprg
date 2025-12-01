@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="denominacionesycantidades(reparado)"/>
+        <attribute name="authors" value="usuario"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-24 09:11:04 a. m."/>
+        <attribute name="created" value="dXN1YXJpbztERVNLVE9QLUxINU4zSzY7MjAyNS0wOS0yNDswODowNjowNCBhLiBtLjszMjc3"/>
+        <attribute name="edited" value="dXN1YXJpbztERVNLVE9QLUxINU4zSzY7MjAyNS0wOS0yNDswOToxMTowNCBhLiBtLjsxOzMzODI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="monto, cantidad" type="Real" array="False" size=""/>
+            <declare name="denominacion" type="Real" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <output expression="&quot;Ingrese la cantidad a operar&quot;" newline="True"/>
+            <input variable="monto"/>
+            <if expression="monto&lt;=0">
+                <then>
+                    <output expression="&quot;Tiene que tener dinero, no deudas&quot;" newline="True"/>
+                </then>
+                <else>
+                    <for variable="i" start="1" end="12" direction="inc" step="1">
+                        <if expression="i==1">
+                            <then>
+                                <assign variable="denominacion" expression="200"/>
+                            </then>
+                            <else>
+                                <if expression="i==2">
+                                    <then>
+                                        <assign variable="denominacion" expression="100"/>
+                                    </then>
+                                    <else>
+                                        <if expression="i==3">
+                                            <then>
+                                                <assign variable="denominacion" expression="50"/>
+                                            </then>
+                                            <else>
+                                                <if expression="i==4">
+                                                    <then>
+                                                        <assign variable="denominacion" expression="20"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="i==5">
+                                                            <then>
+                                                                <assign variable="denominacion" expression="10"/>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="i==6">
+                                                                    <then>
+                                                                        <assign variable="denominacion" expression="5"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <if expression="i==7">
+                                                                            <then>
+                                                                                <assign variable="denominacion" expression="1"/>
+                                                                            </then>
+                                                                            <else>
+                                                                                <if expression="i==8">
+                                                                                    <then>
+                                                                                        <assign variable="denominacion" expression="0.5"/>
+                                                                                    </then>
+                                                                                    <else>
+                                                                                        <if expression="i==9">
+                                                                                            <then>
+                                                                                                <assign variable="denominacion" expression="0.25"/>
+                                                                                            </then>
+                                                                                            <else>
+                                                                                                <if expression="i==10">
+                                                                                                    <then>
+                                                                                                        <assign variable="denominacion" expression="0.1"/>
+                                                                                                    </then>
+                                                                                                    <else>
+                                                                                                        <if expression="i==11">
+                                                                                                            <then>
+                                                                                                                <assign variable="denominacion" expression="0.05"/>
+                                                                                                            </then>
+                                                                                                            <else>
+                                                                                                                <assign variable="denominacion" expression="0.01"/>
+                                                                                                            </else>
+                                                                                                        </if>
+                                                                                                    </else>
+                                                                                                </if>
+                                                                                            </else>
+                                                                                        </if>
+                                                                                    </else>
+                                                                                </if>
+                                                                            </else>
+                                                                        </if>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                        <assign variable="cantidad" expression="int(monto/denominacion)"/>
+                        <assign variable="monto" expression="monto % denominacion"/>
+                        <if expression="cantidad==0">
+                            <then/>
+                            <else>
+                                <output expression="&quot;Se tienen &quot; &amp; cantidad &amp; &quot; de &quot; &amp; denominacion" newline="True"/>
+                            </else>
+                        </if>
+                    </for>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
